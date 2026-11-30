@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta name="mb-build" content="1796037102"><meta charset="utf-8">
+<meta name="mb-build" content="1796037556"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MistyBox">
@@ -2445,13 +2445,28 @@ function openBoxV1(bi){const b=BOXES[bi];scr.scrollTop=0;S.bal-=b.price;S.pts+=b
 /* ---------- gift ---------- */
 $('#giftBtn').onclick=()=>{const b=BOXES[cur];
  openSheet('Send as a gift',`<div class="shead"><div style="width:84px">${LBOX(b)}</div><div><div class="k">${b.tier.toUpperCase()} BOX</div><div style="font-size:17px;font-weight:600">${esc(b.skin)} · ${money(b.price)}</div><div class="v">They open it and choose what to do with the watch.</div></div></div>
- <form class="form" id="gF" novalidate><label for="gN">RECIPIENT NAME</label><input class="inp" id="gN" autocomplete="off"><label for="gE">RECIPIENT EMAIL</label><input class="inp" id="gE" type="email" autocomplete="off" placeholder="name@example.com"><label for="gP">RECIPIENT PHONE</label><input class="inp" id="gP" type="tel" inputmode="tel" autocomplete="off" placeholder="+1 555 123 4567">
+ <form class="form" id="gF" novalidate><label for="gS">YOUR NAME</label><input class="inp" id="gS" autocomplete="name" value="${esc((()=>{try{return localStorage.getItem('mbSenderName')||''}catch(e){return ''}})())}"><label for="gN">RECIPIENT NAME</label><input class="inp" id="gN" autocomplete="off"><label for="gE">RECIPIENT EMAIL</label><input class="inp" id="gE" type="email" autocomplete="off" placeholder="name@example.com"><label for="gP">RECIPIENT PHONE</label><input class="inp" id="gP" type="tel" inputmode="tel" autocomplete="off" placeholder="+1 555 123 4567">
  <label for="gM">MESSAGE (OPTIONAL)</label><textarea id="gM" maxlength="140" placeholder="Happy birthday!"></textarea><label class="g-ck"><input type="checkbox" id="gOk"><i></i><span>I have their permission to share their email and phone with MistyBox to deliver this gift.</span></label><div class="err" id="gErr"></div>
  <button class="cta sm">SEND GIFT · ${money(b.price)}</button><p class="note">They’ll get a one-time code by email (or SMS if they ask) to open it. We use their details only to deliver this gift. Paid from your balance (${money(S.bal)}).</p></form>`,
  el=>el.querySelector('#gF').onsubmit=e=>{e.preventDefault();const n=el.querySelector('#gN').value.trim(),em=el.querySelector('#gE').value.trim(),er=el.querySelector('#gErr');
-  if(!n){er.textContent='Add the recipient’s name.';return}if(!/^\S+@\S+\.\S+$/.test(em)){er.textContent='Enter a valid email address, like name@example.com.';return}const ph=el.querySelector('#gP').value.replace(/[^\d]/g,'');if(ph.length<10||ph.length>15){er.textContent='Enter the recipient’s mobile number with country code, like +1 555 123 4567.';return}if(!el.querySelector('#gOk').checked){er.textContent='Confirm you have their permission to share their email and phone.';return}
+  const sn=el.querySelector('#gS').value.trim();if(!sn){er.textContent='Add your name so they know who it’s from.';return}if(!n){er.textContent='Add the recipient’s name.';return}if(!/^\S+@\S+\.\S+$/.test(em)){er.textContent='Enter a valid email address, like name@example.com.';return}const ph=el.querySelector('#gP').value.replace(/[^\d]/g,'');if(ph.length<10||ph.length>15){er.textContent='Enter the recipient’s mobile number with country code, like +1 555 123 4567.';return}if(!el.querySelector('#gOk').checked){er.textContent='Confirm you have their permission to share their email and phone.';return}
   if(S.bal<b.price){er.textContent=`Your balance is ${money(S.bal)}. Add funds to send this gift.`;return}
-  S.bal-=b.price;S.gifts++;save();paintBal();closeSheet();SFX.coin();toast(`Gift sent to ${n} · ${b.skin}`)})};
+  S.bal-=b.price;S.gifts++;save();paintBal();SFX.coin();try{localStorage.setItem('mbSenderName',sn)}catch(e){}
+  const msg=el.querySelector('#gM').value.trim(),gid=Math.random().toString(36).slice(2,10);
+  const link=new URL('./',location.href).href.replace(/desktop\/$/,'')+'?g='+giftEnc({i:gid,t:n,f:sn,k:b.key,s:b.skin,m:msg});
+  sendGiftLink({to:n,from:sn,email:em,phone:'+'+ph.replace(/^\+/,''),link,b})})};
+/* Send the gift link (2026-11-30): the prototype has no server, so the link goes out from the sender's own email/SMS/WhatsApp */
+function sendGiftLink(o){const first=o.to.split(' ')[0],u=encodeURIComponent;
+ const txt=`Hi ${first}, ${o.from} sent you a MistyBox gift: a ${o.b.skin} box with a real luxury watch inside. Open it here: ${o.link}`;
+ const mail=`mailto:${o.email}?subject=${u('A MistyBox gift from '+o.from)}&body=${u(`Hi ${first},\n\n${o.from} sent you a MistyBox gift: a ${o.b.skin} box with a real luxury watch inside.\n\nOpen your gift here:\n${o.link}\n\nYou’ll be asked for a one-time code to open it.`)}`;
+ const sms=`sms:${o.phone}${/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?'}body=${u(txt)}`,wa=`https://wa.me/${o.phone.replace(/\D/g,'')}?text=${u(txt)}`;
+ openSheet('Send the gift link',`<div class="shead"><div style="width:84px">${LBOX(o.b)}</div><div><div class="k">GIFT READY</div><div style="font-size:17px;font-weight:600">For ${esc(o.to)}</div><div class="v">Paid. Now send ${esc(first)} the link to open it.</div></div></div>
+ <div class="form gsend"><a class="cta sm" href="${mail}" id="gsMail">SEND BY EMAIL</a><a class="cta sm sec2" href="${sms}">SEND BY TEXT MESSAGE</a><a class="cta sm sec2" href="${wa}" target="_blank" rel="noopener">SEND ON WHATSAPP</a>
+ <div class="gs-link"><input class="inp" id="gsL" readonly value="${esc(o.link)}" aria-label="Gift link"><button type="button" class="cta sm sec2" id="gsCopy">COPY LINK</button></div>
+ ${navigator.share?'<button type="button" class="cta sm sec2" id="gsShare">MORE WAYS TO SHARE</button>':''}<p class="note">Each gift opens once. ${esc(first)} confirms with a one-time code.</p></div>`,
+ el=>{el.querySelector('#gsCopy').onclick=async()=>{const i=el.querySelector('#gsL');try{await navigator.clipboard.writeText(o.link)}catch(e){i.select();document.execCommand('copy')}toast('Gift link copied')};
+  const sh=el.querySelector('#gsShare');if(sh)sh.onclick=()=>navigator.share({title:'A MistyBox gift from '+o.from,text:txt.replace(/ Open it here: .*$/,''),url:o.link}).catch(()=>{});
+  el.querySelectorAll('a.cta').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>toast(`Gift link ready for ${first}`),400)))})}
 
 /* ---------- wallet ---------- */
 function openDeposit(msg,need){let v=need?Math.max(25,Math.ceil(need/25)*25):500;
@@ -2597,8 +2612,12 @@ applyBg();[...dots.children][0].classList.add('on');theme(BOXES[0]);paintBox();p
 const h=location.hash.slice(1);if(['showroom','collection','leaderboard','account'].includes(h))show(h);
 /* ---------- gift links: ?gift=<id> opens a gift landing for that friend (2026-11-19) ---------- */
 const GIFTS={martin:{to:'Martin',from:'Sharon Tal',box:'gold'},marius:{to:'Marius',from:'Sharon Tal',box:'gold'},peter:{to:'Peter Marcus',from:'Sharon Tal',box:'gold'},mike:{to:'Mike Vasiloudis',from:'Sharon Tal',box:'gold'},oren:{to:'Oren Mor',from:'Sharon Tal',box:'gold'},yuval:{to:'Yuval Peled',from:'Sharon Tal',box:'gold'},eyal:{to:'Eyal Yesharim',from:'Sharon Tal',box:'gold'},avi:{to:'Avi Eyal',from:'Sharon Tal',box:'gold'}};   // gold = Legacy, the prismatic enamel box
-setTimeout(()=>{const id=new URLSearchParams(location.search).get('gift'),g=id&&GIFTS[id.toLowerCase()];if(!g)return;
- const bi=BOXES.findIndex(b=>b.key===g.box&&b.cube);if(bi<0)return;const b=BOXES[bi];
+window.giftEnc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+window.giftDec=q=>JSON.parse(decodeURIComponent(escape(atob(q.replace(/-/g,'+').replace(/_/g,'/')))));
+setTimeout(()=>{const QS=new URLSearchParams(location.search);let id=QS.get('gift'),g=id&&GIFTS[id.toLowerCase()];
+ if(!g&&QS.get('g')){try{const o=giftDec(QS.get('g'));if(o&&o.t&&o.f&&o.k){g={to:String(o.t).slice(0,40),from:String(o.f).slice(0,40),box:o.k,skin:o.s,msg:o.m?String(o.m).slice(0,140):'',dyn:1};id='x'+String(o.i||'').replace(/\W/g,'').slice(0,16)}}catch(e){}}
+ if(!g)return;
+ let bi=g.skin?BOXES.findIndex(b=>b.key===g.box&&b.skin===g.skin):-1;if(bi<0)bi=BOXES.findIndex(b=>b.key===g.box&&b.cube);if(bi<0)bi=BOXES.findIndex(b=>b.key===g.box);if(bi<0)return;const b=BOXES[bi];
  go(bi,1);document.title='A MistyBox gift from '+g.from;
  const el=document.createElement('section');el.className='glnd';el.id='giftLand';el.setAttribute('aria-labelledby','glT');
  const first=esc(g.first||g.to.split(' ')[0]);
@@ -2612,8 +2631,8 @@ setTimeout(()=>{const id=new URLSearchParams(location.search).get('gift'),g=id&&
    <button type="button" class="x" id="glNoteX" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
    <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6.2L20.5 7"/></svg></div>
    <h2 id="glNoteT">Hi ${first},</h2>
-   <p>I wanted to say thank you for everything. As a token of my appreciation, I got you a mystery box with something inside that I hope you’ll love.</p>
-   <div class="sig">With gratitude,<b>${esc(g.from)}</b></div>
+   <p>${g.dyn?esc(g.msg||'I got you a MistyBox. There’s a real luxury watch inside. Open it to see which one.'):`I wanted to say thank you for everything. As a token of my appreciation, I got you a mystery box with something inside that I hope you’ll love.`}</p>
+   <div class="sig">${g.dyn?'From,':'With gratitude,'}<b>${esc(g.from)}</b></div>
    <button type="button" class="ok" id="glNoteOk">OPEN YOUR GIFT</button>
   </div></div>
   <div class="gl-note" id="glOtp" role="dialog" aria-modal="true" aria-labelledby="glOtpT" aria-describedby="glOtpD"><form class="gl-card" id="glOtpF" novalidate>
@@ -3582,6 +3601,9 @@ function coinsToWallet(from,ob,nb,then){
 .form .g-ck input:checked+i{background:#fff;border-color:#fff}
 .form .g-ck input:checked+i::after{content:"";width:9px;height:5px;border:solid #0b0d12;border-width:0 0 2.5px 2.5px;transform:translateY(-1px) rotate(-45deg)}
 .form .g-ck input:focus-visible+i{outline:2px solid #a9d0ff;outline-offset:2px}
+.form.gsend{gap:10px}.form.gsend .cta{display:flex;align-items:center;justify-content:center;text-decoration:none;margin:0}
+#scr#scr .form.gsend .cta.sec2,#sheet .form.gsend .cta.sec2,.form.gsend .cta.sec2{background:rgba(255,255,255,.06)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)!important}
+.form.gsend .gs-link{display:flex;flex-direction:column;gap:8px}.form.gsend .gs-link .inp{width:100%;box-sizing:border-box;font-size:12px}
 #auth .au-ck{display:flex;gap:10px;align-items:flex-start;margin:4px 0 6px;font:500 12.5px/1.45 Montserrat,sans-serif;color:#c3c7cf;cursor:pointer}
 #auth .au-ck input{position:absolute;opacity:0;pointer-events:none}
 #auth .au-ck i{flex:none;width:20px;height:20px;margin-top:1px;border:1.5px solid rgba(255,255,255,.5);display:grid;place-items:center;clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
@@ -3602,7 +3624,7 @@ function coinsToWallet(from,ob,nb,then){
 const scr=document.getElementById('scr'),views=document.getElementById('views');
 const qs=new URLSearchParams(location.search);
 if(qs.has('tour')){delete S.ftue;delete S.user;save()}
-const isGiftLanding=()=>{const id=qs.get('gift');return !!(id&&typeof GIFTS!=='undefined'&&GIFTS[id.toLowerCase()])};
+const isGiftLanding=()=>{if(qs.get('g'))return true;const id=qs.get('gift');return !!(id&&typeof GIFTS!=='undefined'&&GIFTS[id.toLowerCase()])};
 const HAND='<svg viewBox="0 0 24 24" fill="currentColor" stroke="#0b0d12" stroke-width="1.1" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11l0-.5V4.5a1.5 1.5 0 0 1 3 0v6l0-4a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.6 14a1.6 1.6 0 0 1 2.6-1.8L9 15z"/></svg>';
 
 /* ---------- sign-up gate ---------- */
