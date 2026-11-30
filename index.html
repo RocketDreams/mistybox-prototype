@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta name="mb-build" content="1796037922"><meta charset="utf-8">
+<meta name="mb-build" content="1796056726"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MistyBox">
@@ -4609,14 +4609,15 @@ html.desk:has(#reveal.on) #scr#scr#scr#scr .inside4,html.desk:has(#reveal.on) #s
  setTimeout(chk,1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
 <script id="pk-dust-js">/* dust motes drifting in the pick-a-box light beam */
 function pkDust(pk){const cv=pk.querySelector('.pk-dust');if(!cv)return;const g=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let W=0,H=0,P=[],dpr=Math.min(2,devicePixelRatio||1);
+ const SPR=pkDust.spr||(pkDust.spr=(()=>{const c=document.createElement('canvas'),n=64;c.width=c.height=n;const x=c.getContext('2d'),gr=x.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);gr.addColorStop(0,'rgba(245,248,255,1)');gr.addColorStop(.22,'rgba(235,240,255,.95)');gr.addColorStop(.45,'rgba(220,230,255,.35)');gr.addColorStop(1,'rgba(220,230,255,0)');x.fillStyle=gr;x.fillRect(0,0,n,n);return c})());   // perf 2026-11-30: no per-mote shadowBlur
  const size=()=>{W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)};size();
  const cone=y=>{const t=Math.max(0,Math.min(1,(y+.06*H)/(.78*H)));return [W*(.44-.22*t),W*(.56+.22*t)]};   // beam edges at height y
  const mk=(y)=>{y=y==null?Math.random()*H*.72:y;const [l,r]=cone(y);return {x:l+Math.random()*(r-l),y,r:.5+Math.random()*1.6,vx:(Math.random()-.5)*.12,vy:-.05-Math.random()*.12,a:.25+Math.random()*.6,tw:Math.random()*6.28,ts:.01+Math.random()*.03}};
- const t0=performance.now(),tick=()=>{if(!pk.isConnected||(!pk.classList.contains('on')&&performance.now()-t0>1500))return;if(cv.clientWidth!==W){size();P.length=0;for(let i=0;i<Math.round(W*H/2200);i++)P.push(mk())}g.clearRect(0,0,W,H);
+ const t0=performance.now(),tick=()=>{if(!pk.isConnected||(!pk.classList.contains('on')&&performance.now()-t0>1500))return;if(cv.clientWidth!==W){size();P.length=0;for(let i=0;i<Math.min(220,Math.round(W*H/2200));i++)P.push(mk())}g.clearRect(0,0,W,H);
   for(const p of P){if(!RM){p.x+=p.vx+Math.sin(p.tw*.7)*.08;p.y+=p.vy;p.tw+=p.ts}if(p.y<-10)Object.assign(p,mk(H*.72));
    const [l,r]=cone(p.y),mid=(l+r)/2,half=(r-l)/2,inn=1-Math.min(1,Math.abs(p.x-mid)/half);if(inn<=0){p.x=mid+(Math.random()-.5)*half;continue}
    const fall=Math.min(1,(H*.74-p.y)/(H*.2)),al=p.a*inn*Math.max(0,fall)*(.55+.45*Math.sin(p.tw));if(al<=.01)continue;
-   g.beginPath();g.arc(p.x,p.y,p.r,0,6.283);g.fillStyle=`rgba(235,240,255,${al})`;g.shadowColor='rgba(220,230,255,.9)';g.shadowBlur=6;g.fill()}
+   g.globalAlpha=al;const d=(p.r+6)*2;g.drawImage(SPR,p.x-d/2,p.y-d/2,d,d)}g.globalAlpha=1;
   requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 </script>
 <style id="agegate-css">
