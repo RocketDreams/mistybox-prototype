@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta name="mb-build" content="1796036752"><meta charset="utf-8">
+<meta name="mb-build" content="1796037102"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MistyBox">
@@ -830,6 +830,7 @@ html,body{overscroll-behavior:none}
 #scr .glnd .gl-card .ok:disabled{opacity:.45;cursor:default}
 #scr .glnd .gl-card .rs{margin-top:12px;text-align:center;font:600 13px/1.4 Montserrat,sans-serif;color:var(--mb-text-3)}
 #scr .glnd .gl-card .rs button{border:0;background:none;color:#fff;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 4px}
+#scr .glnd .gl-card .rs small{display:block;margin-top:2px;font:500 10.5px/1.45 Montserrat,sans-serif;color:var(--mb-text-3);opacity:.8}
 #scr .glnd .gl-card .rs button:disabled{color:var(--mb-text-3);text-decoration:none;cursor:default}
 #scr .glnd.used .gl-cta,#scr .glnd.used .gl-hint,#scr .glnd.used .gl-env{display:none}
 #scr .glnd .gl-used{position:relative;margin-top:22px;width:100%;max-width:360px;padding:14px 16px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04);font:800 13px/1.4 Montserrat,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#fff;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
@@ -2445,10 +2446,10 @@ function openBoxV1(bi){const b=BOXES[bi];scr.scrollTop=0;S.bal-=b.price;S.pts+=b
 $('#giftBtn').onclick=()=>{const b=BOXES[cur];
  openSheet('Send as a gift',`<div class="shead"><div style="width:84px">${LBOX(b)}</div><div><div class="k">${b.tier.toUpperCase()} BOX</div><div style="font-size:17px;font-weight:600">${esc(b.skin)} · ${money(b.price)}</div><div class="v">They open it and choose what to do with the watch.</div></div></div>
  <form class="form" id="gF" novalidate><label for="gN">RECIPIENT NAME</label><input class="inp" id="gN" autocomplete="off"><label for="gE">RECIPIENT EMAIL</label><input class="inp" id="gE" type="email" autocomplete="off" placeholder="name@example.com"><label for="gP">RECIPIENT PHONE</label><input class="inp" id="gP" type="tel" inputmode="tel" autocomplete="off" placeholder="+1 555 123 4567">
- <label for="gM">MESSAGE (OPTIONAL)</label><textarea id="gM" maxlength="140" placeholder="Happy birthday!"></textarea><div class="err" id="gErr"></div>
- <button class="cta sm">SEND GIFT · ${money(b.price)}</button><p class="note">They’ll get a one-time code by email and SMS to open it. Paid from your balance (${money(S.bal)}).</p></form>`,
+ <label for="gM">MESSAGE (OPTIONAL)</label><textarea id="gM" maxlength="140" placeholder="Happy birthday!"></textarea><label class="g-ck"><input type="checkbox" id="gOk"><i></i><span>I have their permission to share their email and phone with MistyBox to deliver this gift.</span></label><div class="err" id="gErr"></div>
+ <button class="cta sm">SEND GIFT · ${money(b.price)}</button><p class="note">They’ll get a one-time code by email (or SMS if they ask) to open it. We use their details only to deliver this gift. Paid from your balance (${money(S.bal)}).</p></form>`,
  el=>el.querySelector('#gF').onsubmit=e=>{e.preventDefault();const n=el.querySelector('#gN').value.trim(),em=el.querySelector('#gE').value.trim(),er=el.querySelector('#gErr');
-  if(!n){er.textContent='Add the recipient’s name.';return}if(!/^\S+@\S+\.\S+$/.test(em)){er.textContent='Enter a valid email address, like name@example.com.';return}const ph=el.querySelector('#gP').value.replace(/[^\d]/g,'');if(ph.length<10||ph.length>15){er.textContent='Enter the recipient’s mobile number with country code, like +1 555 123 4567.';return}
+  if(!n){er.textContent='Add the recipient’s name.';return}if(!/^\S+@\S+\.\S+$/.test(em)){er.textContent='Enter a valid email address, like name@example.com.';return}const ph=el.querySelector('#gP').value.replace(/[^\d]/g,'');if(ph.length<10||ph.length>15){er.textContent='Enter the recipient’s mobile number with country code, like +1 555 123 4567.';return}if(!el.querySelector('#gOk').checked){er.textContent='Confirm you have their permission to share their email and phone.';return}
   if(S.bal<b.price){er.textContent=`Your balance is ${money(S.bal)}. Add funds to send this gift.`;return}
   S.bal-=b.price;S.gifts++;save();paintBal();closeSheet();SFX.coin();toast(`Gift sent to ${n} · ${b.skin}`)})};
 
@@ -2619,11 +2620,11 @@ setTimeout(()=>{const id=new URLSearchParams(location.search).get('gift'),g=id&&
    <button type="button" class="x" id="glOtpX" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
    <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></div>
    <h2 id="glOtpT">Verify it’s you</h2>
-   <p id="glOtpD">To open your gift, enter the 6-digit code we sent to your email and by SMS to your phone.</p>
+   <p id="glOtpD">To open your gift, enter the 6-digit code we sent to your email.</p>
    <div class="otp" id="glOtpIn" role="group" aria-label="6-digit code">${[0,1,2,3,4,5].map(i=>`<input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit ${i+1}"${i?'':' autocomplete="one-time-code"'}>`).join('')}</div>
    <div class="oerr" id="glOtpE" role="alert"></div>
    <button class="ok" id="glOtpOk" disabled>VERIFY &amp; OPEN</button>
-   <div class="rs">Didn’t get it? <button type="button" id="glOtpR" disabled>Resend code</button></div>
+   <div class="rs"><span id="glOtpL">No email?</span> <button type="button" id="glOtpR">Text me the code</button><small>We only text you if you tap. Msg &amp; data rates may apply. Reply STOP to opt out.</small></div>
   </form></div>`;
  scr.appendChild(el);
  const gb=el.querySelector('.gl-box'),gh=el.querySelector('.gl-hint'),env=el.querySelector('#glEnv'),note=el.querySelector('#glNote');
@@ -2638,12 +2639,13 @@ setTimeout(()=>{const id=new URLSearchParams(location.search).get('gift'),g=id&&
   el.querySelector('.gl-fine').insertAdjacentHTML('beforebegin',`<div class="gl-used" role="status">This gift has already been opened and claimed</div>`);el.querySelector('.gl-fine').textContent='Each gift can be opened once.'}
  const otp=el.querySelector('#glOtp'),oin=[...el.querySelectorAll('#glOtpIn input')],oE=el.querySelector('#glOtpE'),oOk=el.querySelector('#glOtpOk'),oR=el.querySelector('#glOtpR');let rsT=null;
  const code=()=>oin.map(i=>i.value).join(''),sync=()=>{oOk.disabled=code().length<6;el.querySelector('#glOtpIn').classList.remove('bad');oE.textContent=''};
- const cd=()=>{clearInterval(rsT);let n=30;oR.disabled=true;oR.textContent=`Resend code (0:${n})`;rsT=setInterval(()=>{n--;if(n<=0){clearInterval(rsT);oR.disabled=false;oR.textContent='Resend code'}else oR.textContent=`Resend code (0:${String(n).padStart(2,'0')})`},1000)};
- const otpOn=v=>{otp.classList.toggle('on',v);if(v){oin.forEach(i=>i.value='');sync();cd();setTimeout(()=>oin[0].focus({preventScroll:true}),80)}else{clearInterval(rsT);el.querySelector('#glOpen').focus({preventScroll:true})}};
+ const oL=el.querySelector('#glOtpL');let smsSent=false;
+ const cd=()=>{clearInterval(rsT);let n=30;oR.disabled=true;oR.textContent=`Resend SMS (0:${n})`;rsT=setInterval(()=>{n--;if(n<=0){clearInterval(rsT);oR.disabled=false;oR.textContent='Resend SMS'}else oR.textContent=`Resend SMS (0:${String(n).padStart(2,'0')})`},1000)};
+ const otpOn=v=>{otp.classList.toggle('on',v);if(v){oin.forEach(i=>i.value='');sync();if(smsSent)cd();setTimeout(()=>oin[0].focus({preventScroll:true}),80)}else{clearInterval(rsT);el.querySelector('#glOpen').focus({preventScroll:true})}};
  oin.forEach((inp,i)=>{inp.addEventListener('input',()=>{const d=inp.value.replace(/\D/g,'');if(d.length>1){d.slice(0,6-i).split('').forEach((c,k)=>oin[i+k].value=c);oin[Math.min(5,i+d.length-1)].focus()}else{inp.value=d;if(d&&i<5)oin[i+1].focus()}sync()});
   inp.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!inp.value&&i>0){oin[i-1].value='';oin[i-1].focus();sync();e.preventDefault()}});
   inp.addEventListener('paste',e=>{const d=(e.clipboardData||window.clipboardData).getData('text').replace(/\D/g,'').slice(0,6);if(!d)return;e.preventDefault();oin.forEach((x,k)=>x.value=d[k]||'');oin[Math.min(5,d.length)].focus();sync()})});
- oR.onclick=()=>{cd();oE.textContent='';toast('New code sent to your email and phone')};
+ oR.onclick=()=>{smsSent=true;oL.textContent='Code sent by SMS.';cd();oE.textContent='';toast('Code sent by SMS to the phone number on this gift');setTimeout(()=>oin[0].focus({preventScroll:true}),60)};   // SMS goes out only on the recipient's own tap (TCPA: recipient-requested)
  el.querySelector('#glOtpX').onclick=()=>otpOn(false);otp.onclick=e=>{if(e.target===otp)otpOn(false)};
  addEventListener('keydown',e=>{if(e.key==='Escape'&&otp.classList.contains('on'))otpOn(false)});
  el.querySelector('#glOtpF').onsubmit=e=>{e.preventDefault();if(code().length<6){el.querySelector('#glOtpIn').classList.add('bad');oE.textContent='Enter all 6 digits of the code.';return}
@@ -3574,6 +3576,12 @@ function coinsToWallet(from,ob,nb,then){
 #auth .au-f input{width:100%;height:50px;padding:0 16px;border:1px solid rgba(255,255,255,.16);background:#0d0d10;color:#fff;font:500 15px Montserrat,sans-serif;outline:none;
  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
 #auth .au-f input:focus{border-color:rgba(170,205,255,.85);box-shadow:inset 0 0 0 1px rgba(170,205,255,.5)}
+#scr#scr .form label.g-ck{display:flex!important;gap:10px;align-items:flex-start;margin:14px 0 4px;font:500 12.5px/1.45 Montserrat,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#c3c7cf!important;cursor:pointer}
+.form .g-ck input{position:absolute;opacity:0;pointer-events:none}
+.form .g-ck i{flex:none;width:20px;height:20px;margin-top:1px;border:1.5px solid rgba(255,255,255,.5);display:grid;place-items:center;clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
+.form .g-ck input:checked+i{background:#fff;border-color:#fff}
+.form .g-ck input:checked+i::after{content:"";width:9px;height:5px;border:solid #0b0d12;border-width:0 0 2.5px 2.5px;transform:translateY(-1px) rotate(-45deg)}
+.form .g-ck input:focus-visible+i{outline:2px solid #a9d0ff;outline-offset:2px}
 #auth .au-ck{display:flex;gap:10px;align-items:flex-start;margin:4px 0 6px;font:500 12.5px/1.45 Montserrat,sans-serif;color:#c3c7cf;cursor:pointer}
 #auth .au-ck input{position:absolute;opacity:0;pointer-events:none}
 #auth .au-ck i{flex:none;width:20px;height:20px;margin-top:1px;border:1.5px solid rgba(255,255,255,.5);display:grid;place-items:center;clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
