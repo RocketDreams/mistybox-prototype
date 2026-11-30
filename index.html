@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta name="mb-build" content="1796037556"><meta charset="utf-8">
+<meta name="mb-build" content="1796037922"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MistyBox">
@@ -2452,15 +2452,19 @@ $('#giftBtn').onclick=()=>{const b=BOXES[cur];
   const sn=el.querySelector('#gS').value.trim();if(!sn){er.textContent='Add your name so they know who it’s from.';return}if(!n){er.textContent='Add the recipient’s name.';return}if(!/^\S+@\S+\.\S+$/.test(em)){er.textContent='Enter a valid email address, like name@example.com.';return}const ph=el.querySelector('#gP').value.replace(/[^\d]/g,'');if(ph.length<10||ph.length>15){er.textContent='Enter the recipient’s mobile number with country code, like +1 555 123 4567.';return}if(!el.querySelector('#gOk').checked){er.textContent='Confirm you have their permission to share their email and phone.';return}
   if(S.bal<b.price){er.textContent=`Your balance is ${money(S.bal)}. Add funds to send this gift.`;return}
   S.bal-=b.price;S.gifts++;save();paintBal();SFX.coin();try{localStorage.setItem('mbSenderName',sn)}catch(e){}
-  const msg=el.querySelector('#gM').value.trim(),gid=Math.random().toString(36).slice(2,10);
-  const link=new URL('./',location.href).href.replace(/desktop\/$/,'')+'?g='+giftEnc({i:gid,t:n,f:sn,k:b.key,s:b.skin,m:msg});
-  sendGiftLink({to:n,from:sn,email:em,phone:'+'+ph.replace(/^\+/,''),link,b})})};
+  const msg=el.querySelector('#gM').value.trim(),gid=Math.random().toString(36).slice(2,10),base=new URL('./',location.href).href.replace(/desktop\/$/,'');
+  const EJ=window.MB_EMAILJS,go2=(extra,mailed)=>{const link=base+'?g='+giftEnc(Object.assign({i:gid,t:n,f:sn,k:b.key,s:b.skin,m:msg},extra));sendGiftLink({to:n,from:sn,email:em,phone:'+'+ph.replace(/^\+/,''),link,b,mailed})};
+  if(!(EJ.service&&EJ.template&&EJ.key))return go2({},false);
+  const code=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);const btn=el.querySelector('#gF .cta');btn.disabled=true;btn.textContent='SENDING CODE…';
+  giftHash(code,gid).then(async h=>{const link=base+'?g='+giftEnc({i:gid,t:n,f:sn,k:b.key,s:b.skin,m:msg,h});
+   try{const ej=await emailjsReady();await ej.send(EJ.service,EJ.template,{to_email:em,to_name:n,first_name:n.split(' ')[0],from_name:sn,code,link,box:b.skin},{publicKey:EJ.key});sendGiftLink({to:n,from:sn,email:em,phone:'+'+ph.replace(/^\+/,''),link,b,mailed:true})}
+   catch(err){console.warn('EmailJS',err);toast('Couldn’t email the code. Sent in demo mode.');go2({},false)}})})};
 /* Send the gift link (2026-11-30): the prototype has no server, so the link goes out from the sender's own email/SMS/WhatsApp */
 function sendGiftLink(o){const first=o.to.split(' ')[0],u=encodeURIComponent;
  const txt=`Hi ${first}, ${o.from} sent you a MistyBox gift: a ${o.b.skin} box with a real luxury watch inside. Open it here: ${o.link}`;
  const mail=`mailto:${o.email}?subject=${u('A MistyBox gift from '+o.from)}&body=${u(`Hi ${first},\n\n${o.from} sent you a MistyBox gift: a ${o.b.skin} box with a real luxury watch inside.\n\nOpen your gift here:\n${o.link}\n\nYou’ll be asked for a one-time code to open it.`)}`;
  const sms=`sms:${o.phone}${/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?'}body=${u(txt)}`,wa=`https://wa.me/${o.phone.replace(/\D/g,'')}?text=${u(txt)}`;
- openSheet('Send the gift link',`<div class="shead"><div style="width:84px">${LBOX(o.b)}</div><div><div class="k">GIFT READY</div><div style="font-size:17px;font-weight:600">For ${esc(o.to)}</div><div class="v">Paid. Now send ${esc(first)} the link to open it.</div></div></div>
+ openSheet('Send the gift link',`<div class="shead"><div style="width:84px">${LBOX(o.b)}</div><div><div class="k">GIFT READY</div><div style="font-size:17px;font-weight:600">For ${esc(o.to)}</div><div class="v">Paid.${o.mailed?` We emailed ${esc(first)} a one-time code.`:''} Now send ${esc(first)} the link to open it.</div></div></div>
  <div class="form gsend"><a class="cta sm" href="${mail}" id="gsMail">SEND BY EMAIL</a><a class="cta sm sec2" href="${sms}">SEND BY TEXT MESSAGE</a><a class="cta sm sec2" href="${wa}" target="_blank" rel="noopener">SEND ON WHATSAPP</a>
  <div class="gs-link"><input class="inp" id="gsL" readonly value="${esc(o.link)}" aria-label="Gift link"><button type="button" class="cta sm sec2" id="gsCopy">COPY LINK</button></div>
  ${navigator.share?'<button type="button" class="cta sm sec2" id="gsShare">MORE WAYS TO SHARE</button>':''}<p class="note">Each gift opens once. ${esc(first)} confirms with a one-time code.</p></div>`,
@@ -2612,10 +2616,15 @@ applyBg();[...dots.children][0].classList.add('on');theme(BOXES[0]);paintBox();p
 const h=location.hash.slice(1);if(['showroom','collection','leaderboard','account'].includes(h))show(h);
 /* ---------- gift links: ?gift=<id> opens a gift landing for that friend (2026-11-19) ---------- */
 const GIFTS={martin:{to:'Martin',from:'Sharon Tal',box:'gold'},marius:{to:'Marius',from:'Sharon Tal',box:'gold'},peter:{to:'Peter Marcus',from:'Sharon Tal',box:'gold'},mike:{to:'Mike Vasiloudis',from:'Sharon Tal',box:'gold'},oren:{to:'Oren Mor',from:'Sharon Tal',box:'gold'},yuval:{to:'Yuval Peled',from:'Sharon Tal',box:'gold'},eyal:{to:'Eyal Yesharim',from:'Sharon Tal',box:'gold'},avi:{to:'Avi Eyal',from:'Sharon Tal',box:'gold'}};   // gold = Legacy, the prismatic enamel box
+/* EmailJS (2026-11-30): sends the gift's one-time code to the recipient's inbox from this static prototype.
+   Fill these 3 values from emailjs.com (Service ID, Template ID, Public Key). Empty = demo mode (any 6 digits pass). */
+window.MB_EMAILJS={service:'',template:'',key:''};
+window.giftHash=async(code,gid)=>{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mbgift:'+gid+':'+code));return [...new Uint8Array(d)].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('')};
+window.emailjsReady=()=>new Promise((res,rej)=>{if(window.emailjs)return res(window.emailjs);const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js';sc.onload=()=>res(window.emailjs);sc.onerror=rej;document.head.appendChild(sc)});
 window.giftEnc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 window.giftDec=q=>JSON.parse(decodeURIComponent(escape(atob(q.replace(/-/g,'+').replace(/_/g,'/')))));
 setTimeout(()=>{const QS=new URLSearchParams(location.search);let id=QS.get('gift'),g=id&&GIFTS[id.toLowerCase()];
- if(!g&&QS.get('g')){try{const o=giftDec(QS.get('g'));if(o&&o.t&&o.f&&o.k){g={to:String(o.t).slice(0,40),from:String(o.f).slice(0,40),box:o.k,skin:o.s,msg:o.m?String(o.m).slice(0,140):'',dyn:1};id='x'+String(o.i||'').replace(/\W/g,'').slice(0,16)}}catch(e){}}
+ if(!g&&QS.get('g')){try{const o=giftDec(QS.get('g'));if(o&&o.t&&o.f&&o.k){g={to:String(o.t).slice(0,40),from:String(o.f).slice(0,40),box:o.k,skin:o.s,msg:o.m?String(o.m).slice(0,140):'',dyn:1,h:o.h||'',gid:String(o.i||'')};id='x'+String(o.i||'').replace(/\W/g,'').slice(0,16)}}catch(e){}}
  if(!g)return;
  let bi=g.skin?BOXES.findIndex(b=>b.key===g.box&&b.skin===g.skin):-1;if(bi<0)bi=BOXES.findIndex(b=>b.key===g.box&&b.cube);if(bi<0)bi=BOXES.findIndex(b=>b.key===g.box);if(bi<0)return;const b=BOXES[bi];
  go(bi,1);document.title='A MistyBox gift from '+g.from;
@@ -2668,8 +2677,10 @@ setTimeout(()=>{const QS=new URLSearchParams(location.search);let id=QS.get('gif
  el.querySelector('#glOtpX').onclick=()=>otpOn(false);otp.onclick=e=>{if(e.target===otp)otpOn(false)};
  addEventListener('keydown',e=>{if(e.key==='Escape'&&otp.classList.contains('on'))otpOn(false)});
  el.querySelector('#glOtpF').onsubmit=e=>{e.preventDefault();if(code().length<6){el.querySelector('#glOtpIn').classList.add('bad');oE.textContent='Enter all 6 digits of the code.';return}
-  // prototype: no server, so any 6 digits pass (the live app checks the code sent by email + SMS)
-  otp.classList.remove('on');clearInterval(rsT);openGift()};
+  // links sent with EmailJS carry a hash of the emailed code; older/demo links accept any 6 digits
+  const ok=()=>{otp.classList.remove('on');clearInterval(rsT);openGift()};
+  if(!g.h)return ok();
+  oOk.disabled=true;giftHash(code(),g.gid).then(h=>{if(h===g.h)return ok();oOk.disabled=false;el.querySelector('#glOtpIn').classList.add('bad');oE.textContent='That code doesn’t match. Check the email from MistyBox and try again.'}).catch(()=>ok())};
  el.querySelector('#glOpen').onclick=()=>{try{SFX.tap()}catch(e){}let u=false;try{u=localStorage.getItem(USED)==='1'}catch(e){}if(u){location.reload();return}otpOn(true)};
  const openGift=()=>{try{SFX.tap()}catch(e){}
   if(curView!=='boxes')show('boxes');go(bi,1);window.__giftFree=bi;window.__gift=g;   // the sender already paid: the friend's open is free
