@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta name="mb-build" content="1796225867"><meta charset="utf-8">
+<meta name="mb-build" content="1796226774"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MistyBox">
@@ -2307,7 +2307,7 @@ function openBox(bi){const b=BOXES[bi];scr.scrollTop=0;const GIFT=window.__giftF
    info.classList.add('mbx-rv');info.innerHTML=`<div class="mbx-big"><img class="dimg" id="dImg" src="${win.img}" alt="${esc(win.brand)} ${esc(win.model)}"></div>
     ${rar(win.tier)}<div class="mbx-brand">${esc(win.brand)}</div><div class="mbx-price">${money(win.price)}</div><div class="mbx-model">${esc(win.model)}</div>
     ${GIFT?giftClaimHTML(GIFT):`<p class="dfrom">Revealed from ${esc(b.skin)} · ${b.tier} box · authenticated &amp; insured</p>${GPE?`<button type="button" class="gp-earn" id="rGp">${gpIco(18)}<b>+${GPE.toLocaleString()} GP</b><span>added · Gift Shop ›</span></button>`:''}
-    <div class="acts"><div class="mbx-acts"><button class="cta sm" id="rSell">SELL ${money(win.price*.9)}</button><button class="btn" id="rKeep">VAULT</button></div><div class="mbx-links"><button type="button" class="lnk" id="rShip">Ship to me</button><button type="button" class="lnk" id="rAgain">Open another · ${money(b.price)}</button></div></div>`}`;
+    <div class="acts"><div class="mbx-acts"><button class="cta sm" id="rSell">SELL<br>${money(win.price*.9)}</button><button class="btn" id="rKeep">VAULT</button></div><div class="mbx-links"><button type="button" class="lnk" id="rShip">Ship to me</button><button type="button" class="lnk" id="rAgain">Open another · ${money(b.price)}</button></div></div>`}`;
    info.classList.add('pre','on');if(GIFT)info.classList.add('giftrv');rv.appendChild(info);INFO=info;
    const di=info.querySelector('#dImg');di.style.visibility='hidden';const fr=di.getBoundingClientRect();
   CU=document.createElement('img');CU.className='rv-close';CU.src=win.img;CU.alt='';
@@ -2427,7 +2427,7 @@ function openBoxV1(bi){const b=BOXES[bi];scr.scrollTop=0;S.bal-=b.price;S.pts+=b
    info.classList.add('mbx-rv');info.innerHTML=`<div class="mb-wcard"><i class="mb-bolt" style="left:10px;top:10px"></i><i class="mb-bolt" style="right:10px;top:10px"></i><i class="mb-bolt" style="left:10px;bottom:10px"></i><i class="mb-bolt" style="right:10px;bottom:10px"></i><div class="in"><img class="dimg" id="dImg" src="${win.img}" alt="${esc(win.brand)} ${esc(win.model)}"></div></div>
     ${rar(win.tier)}<div class="mbx-brand">${esc(win.brand)}</div><div class="mbx-price">${money(win.price)}</div><div class="mbx-model">${esc(win.model)}</div>
     <p class="dfrom">Revealed from ${esc(b.skin)} · ${b.tier} box · authenticated &amp; insured</p>
-    <div class="acts"><div class="mbx-acts"><button class="cta sm" id="rSell">SELL ${money(win.price*.9)}</button><button class="btn" id="rKeep">VAULT</button></div><div class="mbx-links"><button type="button" class="lnk" id="rShip">Ship to me</button><button type="button" class="lnk" id="rAgain">Open another · ${money(b.price)}</button></div></div>`;
+    <div class="acts"><div class="mbx-acts"><button class="cta sm" id="rSell">SELL<br>${money(win.price*.9)}</button><button class="btn" id="rKeep">VAULT</button></div><div class="mbx-links"><button type="button" class="lnk" id="rShip">Ship to me</button><button type="button" class="lnk" id="rAgain">Open another · ${money(b.price)}</button></div></div>`;
    rv.appendChild(info);
    const di=info.querySelector('#dImg'),fr=di.getBoundingClientRect(),sr=rv.getBoundingClientRect(),cw=170,ch=170;
    const fromX=cx-(fr.left-sr.left+fr.width/2),fromY=(H*.36-59)-(fr.top-sr.top+fr.height/2),k=cw/fr.width;
@@ -2531,7 +2531,7 @@ function renderCol(){autoSell();
   :`<div class="empty">${colF==='vault'?'Nothing in your vault yet. Open a box to start your collection.':'No shipments yet.'}</div>`}
 $('#colSort').onclick=()=>{colSort=(colSort+1)%4;renderCol();SFX.tap()};
 $('#sellAll').onclick=()=>{const v=S.col.filter(c=>c.st==='vault');if(!v.length)return;const tot=v.reduce((a,c)=>a+item(c.id).price*.9,0);
- openSheet('Sell all',`<div class="mbx-sell"><div class="mbx-sub" style="margin:0">${v.length} vaulted watch${v.length===1?'':'es'} · market value ${money(v.reduce((a,c)=>a+item(c.id).price,0))}</div><div class="mbx-buy"><span>MistyBox buys them for</span><b>${money(tot)}</b></div><button class="cta sm" id="saGo">SELL ALL NOW</button><p class="note">By selling you confirm you are over 18 and accept the Terms of Service.</p></div>`,
+ openSheet('Sell all',`<div class="mbx-sell"><div class="mbx-sub" style="margin:0">${v.length} vaulted watch${v.length===1?'':'es'} · market value ${money(v.reduce((a,c)=>a+item(c.id).price,0))}</div><div class="mbx-buy"><span>MistyBox buys them for</span><b>${money(tot)}</b></div><button class="cta sm" id="saGo">SELL ALL<br>${money(tot)}</button><p class="note">By selling you confirm you are over 18 and accept the Terms of Service.</p></div>`,
   el=>el.querySelector('#saGo').onclick=e=>{const ob=S.bal,src=e.currentTarget.getBoundingClientRect();v.forEach(c=>c.st='sold');S.bal+=tot;save();paintBal();renderCol();closeSheet();
    coinsToWallet(src,ob,S.bal,()=>openSheet('',`<div class="mbx-nf sold"><h2>ITEMS SOLD!</h2><p>You made <b>${money(tot)}</b> from ${v.length} watch${v.length===1?'':'es'}. It’s in your wallet now.</p><button class="cta sm" id="soGo">BACK TO BOXES</button></div>`,e2=>e2.querySelector('#soGo').onclick=()=>{closeSheet();show('boxes')}),18)})};
 setInterval(()=>{if(curView==='collection')renderCol()},60000);addEventListener('resize',()=>{const w=$('#sellAll').parentElement,nv=$('#nav');if(w.parentElement===scr)w.style.top=(nv.offsetTop-66)+'px'});
@@ -2539,7 +2539,7 @@ $('#colChips').onclick=e=>{const c=e.target.closest('[data-f]');if(c){colF=c.dat
 $('#colGrid').onclick=e=>{const w=e.target.closest('[data-k]');if(!w)return;const c=S.col[+w.dataset.k],i=item(c.id);
  if(c.st!=='vault'){openWatch(c.id);return}
  openSheet('Sell item',`<div class="mbx-sell"><div class="mbx-ph"><img src="${i.img}" alt="${esc(i.brand)} ${esc(i.model)}"></div>${rar(i.tier)}<div class="mbx-brand">${esc(i.brand)}</div><div class="mbx-sub">${esc(i.model)} · market value ${money(i.price)}</div>
- <div class="mbx-buy"><span>MistyBox buys it for</span><b>${money(i.price*.9)}</b></div><button class="cta sm" id="cSell">SELL NOW</button><button class="btn" id="cShip">SHIP TO ME</button><p class="note">Vaulted watches are insured and stored for free. By selling you confirm you are over 18 and accept the Terms of Service.</p></div>`,
+ <div class="mbx-buy"><span>MistyBox buys it for</span><b>${money(i.price*.9)}</b></div><button class="cta sm" id="cSell">SELL<br>${money(i.price*.9)}</button><button class="btn" id="cShip">SHIP TO ME</button><p class="note">Vaulted watches are insured and stored for free. By selling you confirm you are over 18 and accept the Terms of Service.</p></div>`,
  el=>{el.querySelector('#cSell').onclick=e=>{const ob=S.bal,src=e.currentTarget.getBoundingClientRect();c.st='sold';S.bal+=i.price*.9;save();paintBal();renderCol();closeSheet();coinsToWallet(src,ob,S.bal,()=>openSold(i))};
   el.querySelector('#cShip').onclick=()=>{closeSheet();setTimeout(()=>openShip(c),300)}})};
 function openShip(c){const i=item(c.id);
@@ -4677,4 +4677,5 @@ function pkDust(pk){const cv=pk.querySelector('.pk-dust');if(!cv)return;const g=
 })();
 </script>
 
+<style id="sell2">.mbx-acts{align-items:stretch!important}.mbx-acts>*{height:auto!important}#rSell,#cSell,#saGo{line-height:1.15!important;padding-top:8px!important;padding-bottom:8px!important;height:auto!important}</style>
 </body></html>
