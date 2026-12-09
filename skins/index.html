@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>MistyBox · New Box Skins</title>
+<meta property="og:title" content="MistyBox · New Box Skins — your eye">
+<meta property="og:description" content="Ten new materials for the MistyBox case. Three minutes, then we build the line-up.">
+<meta property="og:image" content="img/d05.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@125,900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070809;--card:#121315;--card2:#191b1e;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.18);--t2:#c3c7cf;--t3:#8d929c;--green:#3fcf8e;--gold:#e9c15a;
+--chrome:linear-gradient(180deg,#fff 0%,#eef0f4 38%,#c9ced6 62%,#f4f6f9 100%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:#fff;font-family:Inter,system-ui,sans-serif}
+body{background:radial-gradient(120% 60% at 50% -10%,rgba(63,207,142,.16),transparent 60%),var(--bg);min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:18px 18px 120px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:6px 0 14px}
+.top img{height:22px;display:block}
+.prog{display:flex;gap:6px;flex:1;max-width:260px;margin-left:18px}
+.prog i{flex:1;height:4px;border-radius:3px;background:rgba(255,255,255,.12);transition:.4s}
+.prog i.on{background:var(--green)}
+h1,h2{font-family:Archivo,Inter,sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:.01em;margin:0}
+h1{font-size:clamp(30px,8vw,46px);line-height:1.02}
+h2{font-size:clamp(22px,5.6vw,30px);line-height:1.08}
+.k{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:10px}
+.lead{color:var(--t2);font-size:16px;line-height:1.55;margin:14px 0 0}
+.step{display:none;animation:in .45s ease both}.step.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{position:relative;margin:22px -18px 0;overflow:hidden}
+.hero .strip{display:flex;gap:10px;animation:slide 38s linear infinite;width:max-content}
+.hero img{width:170px;height:170px;border-radius:18px;object-fit:cover;border:1px solid var(--line)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line2);border-radius:999px;color:var(--t2);font-size:13px;margin:6px 6px 0 0}
+.btn{appearance:none;border:0;cursor:pointer;font-family:Archivo,Inter,sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:.04em;font-size:16px;color:#06140d;background:var(--green);padding:18px 26px;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:transform .15s,filter .2s}
+.btn:active{transform:scale(.97)}.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px var(--line2);clip-path:none;border-radius:4px}
+.btn.chrome{background:var(--chrome);color:#111}
+.btn[disabled]{filter:grayscale(1) brightness(.6);cursor:default}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:14px 18px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(7,8,9,.92) 30%);display:flex;justify-content:center;gap:10px;z-index:5}
+.bar .in{max-width:760px;width:100%;display:flex;gap:10px;justify-content:space-between}
+.bar .btn{flex:1}.bar .btn.ghost{flex:0 0 auto}
+/* cards */
+.grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:22px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;position:relative;transition:border-color .3s,box-shadow .3s}
+.card.hot{border-color:rgba(63,207,142,.55);box-shadow:0 0 0 1px rgba(63,207,142,.25),0 18px 40px -18px rgba(63,207,142,.45)}
+.card .im{position:relative;aspect-ratio:1/1;background:#0b0b0c;overflow:hidden}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .im img{transform:scale(1.04)}
+.card .no{position:absolute;left:12px;top:12px;font:700 12px Inter;letter-spacing:.12em;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);padding:6px 9px;border-radius:8px;color:var(--t2)}
+.card .star{position:absolute;right:10px;top:10px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:rgba(0,0,0,.5);backdrop-filter:blur(6px);color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.card .star.on{background:var(--gold);color:#1a1200;border-color:var(--gold)}
+.card .bd{padding:16px 16px 18px}
+.card h3{margin:0;font-family:Archivo,Inter;font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:18px;letter-spacing:.01em}
+.fam{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--t3);margin-top:4px}
+.card p{color:var(--t2);font-size:14px;line-height:1.5;margin:10px 0 12px}
+.sw{display:flex;gap:5px;margin-bottom:14px}.sw i{width:22px;height:22px;border-radius:6px;border:1px solid rgba(255,255,255,.12)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}.meta span{font-size:11.5px;color:var(--t3);border:1px solid var(--line);border-radius:6px;padding:4px 7px}
+.g2{grid-template-columns:1fr 1fr!important;gap:12px}.g2 .bd{padding:10px 12px 12px}.g2 h3{font-size:14px}.g2 .rate{font-size:11px}.g2 .rate b{font-size:12px}.g2 .ends{font-size:10.5px}.g2 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px;border:1px solid rgba(255,255,255,.25)}
+@media(min-width:640px){.g2{grid-template-columns:repeat(3,1fr)!important}}
+/* sliders */
+.rng{--p:50%;--c:var(--green);width:100%;-webkit-appearance:none;appearance:none;height:34px;background:transparent;margin:0}
+.rng::-webkit-slider-runnable-track{height:8px;border-radius:6px;background:linear-gradient(90deg,var(--c) var(--p),rgba(255,255,255,.12) var(--p))}
+.rng::-moz-range-track{height:8px;border-radius:6px;background:linear-gradient(90deg,var(--c) var(--p),rgba(255,255,255,.12) var(--p))}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--chrome);margin-top:-10px;box-shadow:0 2px 10px rgba(0,0,0,.6),0 0 0 4px rgba(63,207,142,.18);cursor:grab}
+.rng::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#eef0f4;border:0;box-shadow:0 2px 10px rgba(0,0,0,.6);cursor:grab}
+.rng.bi{--c:transparent}
+.rng.bi::-webkit-slider-runnable-track{background:linear-gradient(90deg,rgba(255,255,255,.07),rgba(255,255,255,.18))}
+.rate{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--t3);margin-bottom:2px}
+.rate b{color:#fff;font-size:14px}
+.rate b em{font-style:normal;color:var(--green);font-weight:700;margin-left:6px}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--t3);margin-top:-2px}
+/* taste */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:16px}
+.tw{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:700px){.tw{grid-template-columns:1.15fr .85fr;align-items:start}}
+.ts{margin-bottom:16px}.ts:last-child{margin-bottom:0}
+.ts .lab{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:2px}
+.ts .lab span{color:var(--t3);font-weight:500;font-size:12px}
+.live{position:sticky;top:8px;z-index:3;background:rgba(18,19,21,.94);backdrop-filter:blur(10px)}
+@media(max-width:699px){.live{order:-1}.live .lv:nth-of-type(n+3){display:none}.live .lv img{width:46px;height:46px}}
+.live h4{margin:0 0 10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--t3)}
+.lv{display:flex;align-items:center;gap:12px;padding:8px;border-radius:14px;background:var(--card2);margin-bottom:8px;border:1px solid var(--line);transition:.3s}
+.lv img{width:62px;height:62px;border-radius:10px;object-fit:cover}
+.lv .n{font-weight:700;font-size:14px}.lv .s{font-size:12px;color:var(--t3);margin-top:2px}
+.lv .m{margin-left:auto;font:900 18px Archivo;font-stretch:125%;color:var(--green)}
+.lv:first-of-type{border-color:rgba(63,207,142,.45)}
+/* tiers */
+.tier{margin-top:16px}.tier .tl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.tier .tl b{font-size:15px}.tier .tl span{font-size:12px;color:var(--t3)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;width:84px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);padding:5px;cursor:pointer;text-align:center;transition:.2s}
+.chip img{width:100%;aspect-ratio:1/1;border-radius:9px;object-fit:cover;display:block}
+.chip span{display:block;font-size:10.5px;color:var(--t2);margin-top:5px;line-height:1.2;min-height:25px}
+.chip.on{border-color:var(--green);background:rgba(63,207,142,.12)}
+textarea,input[type=text]{width:100%;background:var(--card2);border:1px solid var(--line2);border-radius:12px;color:#fff;font:15px Inter;padding:14px;outline:none}
+textarea{min-height:96px;resize:vertical}textarea:focus,input:focus{border-color:var(--green)}
+/* report */
+.rep-h{display:flex;align-items:center;gap:14px}
+.podium{display:grid;grid-template-columns:1fr;gap:14px;margin-top:20px}
+.pc{display:grid;grid-template-columns:120px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;align-items:center;animation:in .5s both}
+.pc img{width:120px;height:120px;border-radius:14px;object-fit:cover}
+.pc .rk{font:900 13px Archivo;font-stretch:125%;color:var(--green);letter-spacing:.08em}
+.pc h3{margin:2px 0 4px;font:900 17px Archivo;font-stretch:125%;text-transform:uppercase}
+.pc .why{font-size:13px;color:var(--t2);line-height:1.45}
+.pc .sc{font:900 26px Archivo;font-stretch:125%}
+.pc:first-child{border-color:rgba(63,207,142,.55);background:linear-gradient(135deg,rgba(63,207,142,.12),var(--card) 55%)}
+.tbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+.tbl td,.tbl th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}
+.tbl th{color:var(--t3);font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.tbl .bar2{height:6px;border-radius:4px;background:var(--green)}
+.note{font-size:13px;color:var(--t3);line-height:1.5}
+.sent{display:none;margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(63,207,142,.12);border:1px solid rgba(63,207,142,.4);color:#d8ffe9;font-size:14px}
+.btn.wa{width:100%;background:#25D366;color:#062b14;display:flex;align-items:center;justify-content:center;gap:10px}
+.row2{display:flex;gap:10px;margin-top:10px}.row2 .btn{flex:1;font-size:13px;padding:14px 10px}
+.err{background:rgba(255,90,90,.1);border-color:rgba(255,90,90,.4);color:#ffd9d9}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><img src="../assets/logo-white.png" alt="MistyBox"><div class="prog" id="prog"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+
+  <!-- 0 welcome -->
+  <section class="step on" data-s="0">
+    <div class="k">New box skins · December 2026</div>
+    <h1>Hi <span id="hiName">Martin</span>,<br>we need your eye.</h1>
+    <p class="lead">We're planning the next MistyBox skins, built around <b>new materials</b> — stone, wood, exotic leather, precious metal, technical finishes, craft and couture textiles. Ten texture directions and ten solid colours, all on our real case.</p>
+    <p class="lead">Rate them, tune a few sliders to your taste, and the app builds a recommended launch line-up and sends it to Sharon.</p>
+    <div style="margin-top:14px"><span class="pill">⏱ About 3 minutes</span><span class="pill">🎚 Sliders, no typing needed</span><span class="pill">📩 Report goes to Sharon</span></div>
+    <div class="hero"><div class="strip" id="strip"></div></div>
+  </section>
+
+  <!-- 1 ratings -->
+  <section class="step" data-s="1">
+    <div class="k">Step 1 of 5 · Textures</div>
+    <h2>How much do you like each texture?</h2>
+    <p class="lead">Slide from "not for us" to "love it". Tap ★ on any you'd launch no matter what.</p>
+    <div class="grid" id="cards"></div>
+  </section>
+
+  <!-- 2 solid colours -->
+  <section class="step" data-s="2">
+    <div class="k">Step 2 of 5 · Solid colours</div>
+    <h2>And the clean, solid ones?</h2>
+    <p class="lead">Same case, one uniform glossy colour. Rate each, then tell us the mix.</p>
+    <div class="grid g2" id="solids"></div>
+    <div class="panel">
+      <div class="ts"><div class="lab">The range should be… <span id="mixVal">Half and half</span></div>
+      <input type="range" class="rng bi" id="mix" min="0" max="10" value="5"><div class="ends"><span>All textures</span><span>All solid colours</span></div></div>
+    </div>
+  </section>
+
+  <!-- 3 taste -->
+  <section class="step" data-s="3">
+    <div class="k">Step 3 of 5 · Your taste</div>
+    <h2>Tune the look</h2>
+    <p class="lead">Move the sliders toward what MistyBox should feel like. The closest matches update live.</p>
+    <div class="tw">
+      <div class="panel" id="taste"></div>
+      <div class="panel live"><h4>Closest to your taste</h4><div id="liveList"></div></div>
+    </div>
+  </section>
+
+  <!-- 3 priorities -->
+  <section class="step" data-s="4">
+    <div class="k">Step 4 of 5 · What matters most</div>
+    <h2>Weigh the trade-offs</h2>
+    <p class="lead">How important is each factor when we pick the line-up?</p>
+    <div class="panel" id="prio"></div>
+    <div class="panel">
+      <div class="ts"><div class="lab">How many new skins at launch? <b id="nVal" style="color:var(--green)">4</b></div>
+      <input type="range" class="rng" id="nLaunch" min="1" max="10" value="4"><div class="ends"><span>1 — one hero skin</span><span>10 — all of them</span></div></div>
+    </div>
+  </section>
+
+  <!-- 4 collection fit -->
+  <section class="step" data-s="5">
+    <div class="k">Step 5 of 5 · Collection fit</div>
+    <h2>Which skin for which box?</h2>
+    <p class="lead">Pick the best match for each price level (optional).</p>
+    <div class="panel" id="tiers"></div>
+    <div class="panel">
+      <div class="ts"><div class="lab">Anything we missed? <span>optional</span></div>
+      <textarea id="notes" placeholder="A material, colour or idea you'd love to see…"></textarea></div>
+      <div class="ts" style="margin-top:12px"><div class="lab">Your name</div><input type="text" id="who" value="Martin"></div>
+    </div>
+  </section>
+
+  <!-- 5 report -->
+  <section class="step" data-s="6">
+    <div class="k">Your report</div>
+    <h2 id="repTitle">Recommended line-up</h2>
+    <p class="lead" id="repLead"></p>
+    <div class="podium" id="podium"></div>
+    <div class="panel"><h4 style="margin:0 0 4px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--t3)">Full ranking</h4><table class="tbl" id="tbl"></table>
+      <p class="note" style="margin-top:12px">Score = 50% your ratings · 30% match to your taste sliders · 20% the factors you weighted. ★ adds a boost.</p></div>
+    <div class="panel shr"><h4 style="margin:0 0 6px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--t3)">Send it to Sharon</h4>
+      <p class="note" style="margin:0 0 12px">Share the PDF report on WhatsApp (pick <b>Sharon Tal</b>), or send it by email.</p>
+      <button class="btn wa" id="waBtn">Share PDF on WhatsApp</button>
+      <div class="row2"><button class="btn ghost" id="pdfBtn">Download PDF</button><button class="btn ghost" id="mailBtn">Email instead</button></div></div>
+    <div class="sent" id="sent"></div>
+  </section>
+</div>
+
+<div class="bar"><div class="in">
+  <button class="btn ghost" id="back" style="visibility:hidden">Back</button>
+  <button class="btn" id="next">Let's start</button>
+</div></div>
+
+<script>
+// ---- delivery: the report is emailed to Sharon. FORM_ENDPOINT is set once the mail relay is approved; until then a pre-filled email opens instead.
+const FORM_ENDPOINT = '';            // e.g. https://formsubmit.co/ajax/<alias>
+const MAIL_TO = 'sharon@zlik.com';
+
+const D=[
+ {id:1,name:"Imperial Malachite",fam:"Natural · Gemstone",c:"Deep emerald gemstone panels with flowing concentric bands, like a collectible stone objet d'art.",pal:["#062D23","#005C40","#009B68","#54D39A","#DCE3E8"],fin:"High gloss",tier:"High-end",s:{lux:10,col:9,bold:8,mod:5,diff:6},a:{gloss:9,warm:3,pat:7,metal:3,col:9,modern:5}},
+ {id:2,name:"Midnight Burl",fam:"Natural · Automotive",c:"Dark walnut burl in piano lacquer, from bespoke grand tourers and private jets.",pal:["#190E09","#422419","#79452C","#B77A48","#D6D6D6"],fin:"Piano lacquer",tier:"Mid to high-end",s:{lux:9,col:4,bold:5,mod:2,diff:4},a:{gloss:9,warm:9,pat:5,metal:2,col:4,modern:2}},
+ {id:3,name:"Cobalt Croc",fam:"Exotic leather",c:"Electric cobalt crocodile-embossed leather — a fashion statement.",pal:["#061638","#092D80","#1458D6","#4C8EFF","#E1E7ED"],fin:"Semi-gloss",tier:"Mid to high-end",s:{lux:9,col:9,bold:8,mod:6,diff:7},a:{gloss:6,warm:2,pat:7,metal:3,col:9,modern:6}},
+ {id:4,name:"Desert Ostrich",fam:"Exotic leather",c:"Warm caramel ostrich-embossed leather — quiet luxury.",pal:["#603D26","#A86D3D","#C99660","#E5C6A0","#D4D1CB"],fin:"Soft matte",tier:"Mid to high-end",s:{lux:9,col:5,bold:4,mod:3,diff:6},a:{gloss:2,warm:9,pat:4,metal:2,col:5,modern:3}},
+ {id:5,name:"Aurora Nacre",fam:"Precious · Jewellery",c:"Iridescent mother-of-pearl that shifts colour with the angle, like a watch dial.",pal:["#E7D9E7","#79CFC5","#6385C9","#AA77BA","#F5EDE3"],fin:"Pearlescent",tier:"Mid to high-end",s:{lux:10,col:10,bold:9,mod:8,diff:9},a:{gloss:10,warm:5,pat:6,metal:5,col:10,modern:8}},
+ {id:6,name:"Champagne Guilloché",fam:"Precious metal",c:"Engine-turned champagne-gold panels from haute horlogerie dials.",pal:["#775B35","#B99A61","#D9BF89","#F0DEB6","#E4E7E9"],fin:"Satin metallic",tier:"High-end",s:{lux:10,col:5,bold:6,mod:3,diff:8},a:{gloss:6,warm:8,pat:3,metal:10,col:5,modern:3}},
+ {id:7,name:"Titanium Spectrum",fam:"Technical",c:"Anodized brushed titanium shifting blue, violet and bronze — aerospace luxury.",pal:["#172335","#234C9F","#6943A0","#B47B50","#AAB5BF"],fin:"Satin, colour-shift",tier:"Mid to high-end",s:{lux:9,col:8,bold:8,mod:10,diff:7},a:{gloss:6,warm:3,pat:2,metal:10,col:8,modern:10}},
+ {id:8,name:"Damascus Noir",fam:"Technical · Metalwork",c:"Pattern-welded Damascus steel — sculptural, mechanical, monochrome.",pal:["#101215","#30343A","#656D76","#A9B0B8","#E4E7EA"],fin:"Satin etched",tier:"Mid to high-end",s:{lux:9,col:2,bold:8,mod:8,diff:6},a:{gloss:5,warm:2,pat:8,metal:10,col:2,modern:8}},
+ {id:9,name:"Kintsugi Rouge",fam:"Artisanal craft",c:"Oxblood glazed ceramic with gold-filled seams — Japanese craft as collectible art.",pal:["#310B13","#690E22","#A51D35","#D6B568","#E2E4E6"],fin:"Deep gloss",tier:"High-end",s:{lux:10,col:8,bold:9,mod:6,diff:7},a:{gloss:9,warm:7,pat:6,metal:4,col:8,modern:6}},
+ {id:10,name:"Riviera Jacquard",fam:"Fashion house",c:"A woven silk jacquard pattern, like a signature textile from a European fashion house.",pal:["#142744","#F1E5CF","#DF5948","#159E9C","#D9AE56"],fin:"Satin sheen",tier:"Entry to mid",s:{lux:8,col:10,bold:9,mod:7,diff:6},a:{gloss:3,warm:6,pat:9,metal:1,col:10,modern:7}}
+];
+
+const SOL=[["Emerald Green","#0E8A4F",3],["Royal Blue","#1E4FD8",2],["Racing Red","#C8102E",8],["Sunset Orange","#F26B1D",9],["Canary Yellow","#F5C518",8],["Lilac","#A98BE0",4],["Blush Pink","#F29BB8",6],["Pearl White","#F2F0EA",5],["Jet Black","#0B0B0C",4],["Teal","#0FA3A3",2]];
+SOL.forEach(([n,h,w],i)=>{const dark=/Black|White/.test(n);D.push({id:11+i,solid:1,name:n,fam:'Solid colour',c:'One uniform glossy lacquer colour on the classic silver-trim case.',pal:[h],fin:'Gloss lacquer',tier:'Entry to mid',s:{lux:dark?8:7,col:dark?3:9,bold:dark?5:8,mod:6,diff:2},a:{gloss:9,warm:w,pat:0,metal:2,col:dark?2:9,modern:6}})});
+
+const img=d=>`img/${d.solid?'s':'d'}${String(d.solid?d.id-10:d.id).padStart(2,'0')}.jpg`;
+const TASTE=[
+ {k:'gloss',l:'Finish',a:'Matte',b:'High gloss'},
+ {k:'warm',l:'Temperature',a:'Cool tones',b:'Warm tones'},
+ {k:'col',l:'Colour',a:'Muted',b:'Colourful'},
+ {k:'pat',l:'Pattern',a:'Subtle',b:'Bold'},
+ {k:'metal',l:'Material',a:'Organic',b:'Metallic'},
+ {k:'modern',l:'Era',a:'Classic heritage',b:'Futuristic'}
+];
+const PRIO=[
+ {k:'lux',l:'Luxury feel',h:'Looks like something a watch house would commission'},
+ {k:'col',l:'Colourful brand fit',h:'MistyBox is a colourful brand'},
+ {k:'bold',l:'Stands out in the app',h:'Pops on a small phone screen'},
+ {k:'herit',l:'Connection to watches',h:'Feels like the world of the watch inside'},
+ {k:'ease',l:'Fast to produce in 3D',h:'Shorter time to launch'}
+];
+const TIERS=[{k:'entry',l:'Entry boxes',h:'lower price, wide audience'},{k:'mid',l:'Mid boxes',h:'the core of the catalogue'},{k:'high',l:'High-end boxes',h:'top collection'}];
+const ST={rate:Object.fromEntries(D.map(d=>[d.id,5])),star:{},taste:Object.fromEntries(TASTE.map(t=>[t.k,5])),prio:{lux:8,col:6,bold:6,herit:6,ease:4},n:4,tier:{},touched:{},mix:5};
+const q=new URLSearchParams(location.search).get('name'); if(q){document.getElementById('hiName').textContent=q;document.getElementById('who').value=q}
+const $=s=>document.querySelector(s);
+const word=v=>v<=1?'Not for us':v<=3?'Not really':v<=5?'Maybe':v<=7?'Like it':v<=9?'Really like it':'Love it';
+function paint(r){const p=(r.value-r.min)/(r.max-r.min)*100;r.style.setProperty('--p',p+'%')}
+
+// strip
+$('#strip').innerHTML=[...D.filter(d=>!d.solid),...D.filter(d=>d.solid),...D.filter(d=>!d.solid),...D.filter(d=>d.solid)].map(d=>`<img src="${img(d)}" alt="">`).join('');
+// cards
+$('#cards').innerHTML=D.filter(d=>!d.solid).map(d=>`<div class="card" id="c${d.id}"><div class="im"><img loading="lazy" src="${img(d)}" alt="${d.name}"><span class="no">${String(d.id).padStart(2,'0')}</span><button class="star" data-id="${d.id}" aria-label="Must-have">★</button></div>
+<div class="bd"><h3>${d.name}</h3><div class="fam">${d.fam}</div><p>${d.c}</p><div class="sw">${d.pal.map(c=>`<i style="background:${c}"></i>`).join('')}</div>
+<div class="meta"><span>${d.fin}</span><span>${d.tier}</span></div>
+<div class="rate"><span>Your rating</span><b id="rv${d.id}">5<em>Maybe</em></b></div>
+<input type="range" class="rng" min="0" max="10" value="5" data-r="${d.id}"><div class="ends"><span>Not for us</span><span>Love it</span></div></div></div>`).join('');
+
+$('#solids').innerHTML=D.filter(d=>d.solid).map(d=>`<div class="card" id="c${d.id}"><div class="im"><img loading="lazy" src="${img(d)}" alt="${d.name}"><button class="star" data-id="${d.id}" aria-label="Must-have">★</button></div>
+<div class="bd"><h3><span class="dot" style="background:${d.pal[0]}"></span>${d.name}</h3>
+<div class="rate"><span>Rating</span><b id="rv${d.id}">5<em>Maybe</em></b></div>
+<input type="range" class="rng" min="0" max="10" value="5" data-r="${d.id}"><div class="ends"><span>No</span><span>Love it</span></div></div></div>`).join('');
+document.querySelectorAll('[data-r]').forEach(r=>{paint(r);r.addEventListener('input',()=>{const id=+r.dataset.r,v=+r.value;ST.rate[id]=v;ST.touched[id]=1;paint(r);$('#rv'+id).innerHTML=`${v}<em>${word(v)}</em>`;$('#c'+id).classList.toggle('hot',v>=8||ST.star[id])})});
+document.querySelectorAll('.star').forEach(b=>b.addEventListener('click',()=>{const id=+b.dataset.id;ST.star[id]=!ST.star[id];b.classList.toggle('on',ST.star[id]);$('#c'+id).classList.toggle('hot',ST.rate[id]>=8||ST.star[id]);if(navigator.vibrate)navigator.vibrate(8)}));
+// taste
+$('#taste').innerHTML=TASTE.map(t=>`<div class="ts"><div class="lab">${t.l}<span id="tv_${t.k}"></span></div><input type="range" class="rng bi" min="0" max="10" value="5" data-t="${t.k}"><div class="ends"><span>${t.a}</span><span>${t.b}</span></div></div>`).join('');
+const tasteMatch=d=>1-TASTE.reduce((s,t)=>s+Math.abs(ST.taste[t.k]-d.a[t.k]),0)/(10*TASTE.length);
+function live(){const r=D.map(d=>({d,m:tasteMatch(d)})).sort((a,b)=>b.m-a.m).slice(0,4);$('#liveList').innerHTML=r.map(x=>`<div class="lv"><img src="${img(x.d)}" alt=""><div><div class="n">${x.d.name}</div><div class="s">${x.d.fam}</div></div><div class="m">${Math.round(x.m*100)}%</div></div>`).join('')}
+document.querySelectorAll('[data-t]').forEach(r=>r.addEventListener('input',()=>{ST.taste[r.dataset.t]=+r.value;const t=TASTE.find(x=>x.k===r.dataset.t);$('#tv_'+t.k).textContent=r.value<4?t.a:r.value>6?t.b:'Balanced';live()}));
+live();
+// priorities
+$('#prio').innerHTML=PRIO.map(p=>`<div class="ts"><div class="lab">${p.l}<span id="pv_${p.k}">${ST.prio[p.k]}/10</span></div><input type="range" class="rng" min="0" max="10" value="${ST.prio[p.k]}" data-p="${p.k}"><div class="ends"><span>${p.h}</span><span></span></div></div>`).join('');
+document.querySelectorAll('[data-p]').forEach(r=>{paint(r);r.addEventListener('input',()=>{ST.prio[r.dataset.p]=+r.value;paint(r);$('#pv_'+r.dataset.p).textContent=r.value+'/10'})});
+const mx=$('#mix');mx.addEventListener('input',()=>{ST.mix=+mx.value;const v=ST.mix;$('#mixVal').textContent=v<=1?'All textures':v<=3?'Mostly textures':v<=6?'Half and half':v<=8?'Mostly solid colours':'All solid colours'});
+const nl=$('#nLaunch');paint(nl);nl.addEventListener('input',()=>{ST.n=+nl.value;paint(nl);$('#nVal').textContent=nl.value});
+// tiers
+$('#tiers').innerHTML=TIERS.map(t=>`<div class="tier"><div class="tl"><b>${t.l}</b><span>${t.h}</span></div><div class="chips">${D.map(d=>`<div class="chip" data-tier="${t.k}" data-id="${d.id}"><img src="${img(d)}" alt=""><span>${d.name}</span></div>`).join('')}</div></div>`).join('');
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{const t=c.dataset.tier,id=+c.dataset.id;ST.tier[t]=ST.tier[t]===id?null:id;document.querySelectorAll(`.chip[data-tier="${t}"]`).forEach(x=>x.classList.toggle('on',+x.dataset.id===ST.tier[t]))}));
+
+// scoring
+function score(d){
+  const like=ST.rate[d.id]/10, taste=tasteMatch(d);
+  const f={lux:d.s.lux,col:d.s.col,bold:d.s.bold,herit:d.a.metal>=8||/Guilloch|Burl|Ostrich/.test(d.name)?(10-d.s.mod+3):10-d.s.mod,ease:10-d.s.diff};
+  const W=Object.values(ST.prio).reduce((a,b)=>a+b,0)||1;
+  const pr=Object.keys(ST.prio).reduce((s,k)=>s+ST.prio[k]*Math.min(10,f[k]),0)/W/10;
+  let t=.5*like+.3*taste+.2*pr+(d.solid?1:-1)*(ST.mix-5)/60+(ST.star[d.id]?.08:0)+(Object.values(ST.tier).includes(d.id)?.04:0);
+  return {d,t:Math.min(1,t),like,taste,pr};
+}
+function reasons(x){const r=[];const d=x.d;
+  if(ST.star[d.id])r.push('marked as a must-have');if(d.solid&&ST.mix>=6)r.push('you want solid colours in the range');
+  r.push(`rated ${ST.rate[d.id]}/10`);
+  if(x.taste>=.8)r.push(`${Math.round(x.taste*100)}% match to your taste`);
+  const top=Object.entries(ST.prio).sort((a,b)=>b[1]-a[1])[0][0];
+  const lab={lux:'luxury feel',col:'colourful brand fit',bold:'standing out in the app',herit:'connection to watches',ease:'fast 3D production'}[top];
+  if((top==='lux'&&d.s.lux>=10)||(top==='col'&&d.s.col>=9)||(top==='bold'&&d.s.bold>=9)||(top==='ease'&&d.s.diff<=6)||(top==='herit'&&/Guilloch|Burl|Titanium|Damascus/.test(d.name)))r.push(`strong on ${lab}, your top factor`);
+  const tiers=Object.entries(ST.tier).filter(([k,v])=>v===d.id).map(([k])=>({entry:'Entry',mid:'Mid',high:'High-end'}[k]));
+  if(tiers.length)r.push(`your pick for ${tiers.join(' & ')} boxes`);
+  return r;}
+let RES=[];
+function report(){
+  RES=D.map(score).sort((a,b)=>b.t-a.t);
+  const n=ST.n, who=$('#who').value.trim()||'Martin';
+  $('#repTitle').textContent=`${who}'s recommended line-up`;
+  $('#repLead').textContent=`Your top ${n} skin${n>1?'s':''} for the next MistyBox drop, ranked by your ratings, your taste and what you said matters most.`;
+  $('#podium').innerHTML=RES.slice(0,n).map((x,i)=>`<div class="pc" style="animation-delay:${i*.08}s"><img src="${img(x.d)}" alt=""><div><div class="rk">#${i+1} · ${x.d.fam}</div><h3>${x.d.name}</h3><div class="why">${reasons(x).join(' · ')}</div></div></div>`).join('');
+  $('#tbl').innerHTML='<tr><th>#</th><th>Skin</th><th>Score</th><th style="width:34%"></th></tr>'+RES.map((x,i)=>`<tr><td>${i+1}</td><td>${x.d.name}${ST.star[x.d.id]?' ★':''}</td><td>${Math.round(x.t*100)}</td><td><div class="bar2" style="width:${Math.round(x.t*100)}%;opacity:${i<n?1:.35}"></div></td></tr>`).join('');
+}
+function textReport(){
+  const who=$('#who').value.trim()||'Martin';const L=[];
+  L.push(`MistyBox new skins — ${who}'s questionnaire (${new Date().toLocaleString('en-GB')})`,'');
+  L.push(`RECOMMENDED LINE-UP (${ST.n})`);RES.slice(0,ST.n).forEach((x,i)=>L.push(`${i+1}. ${x.d.name} — ${Math.round(x.t*100)} (${reasons(x).join('; ')})`));
+  L.push('','FULL RANKING');RES.forEach((x,i)=>L.push(`${i+1}. ${x.d.name}: score ${Math.round(x.t*100)}, rating ${ST.rate[x.d.id]}/10${ST.star[x.d.id]?' ★ must-have':''}, taste match ${Math.round(x.taste*100)}%`));
+  L.push('','TASTE SLIDERS (0-10)');TASTE.forEach(t=>L.push(`${t.l}: ${ST.taste[t.k]}  (${t.a} 0 … ${t.b} 10)`));
+  L.push('','PRIORITIES (0-10)');PRIO.forEach(p=>L.push(`${p.l}: ${ST.prio[p.k]}`));
+  L.push('','COLLECTION FIT');TIERS.forEach(t=>{const d=D.find(d=>d.id===ST.tier[t.k]);L.push(`${t.l}: ${d?d.name:'—'}`)});
+  L.push(`Launch count: ${ST.n}`);L.push(`Textures vs solid colours (0 = all textures, 10 = all solid): ${ST.mix}`);
+  const notes=$('#notes').value.trim();L.push('','NOTES',notes||'—');
+  return L.join('\n');}
+
+// ---- PDF report
+const toData=src=>new Promise(res=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=300;c.height=300;c.getContext('2d').drawImage(i,0,0,300,300);res(c.toDataURL('image/jpeg',.85))};i.onerror=()=>res(null);i.src=src});
+async function buildPDF(){
+  if(!window.jspdf)throw new Error('pdf lib');
+  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'pt',format:'a4'});const W=595,M=40;let y=0;
+  const who=$('#who').value.trim()||'Martin';
+  const bg=()=>{doc.setFillColor(8,9,10);doc.rect(0,0,W,842,'F')};
+  const green=()=>doc.setTextColor(63,207,142),white=()=>doc.setTextColor(255,255,255),grey=()=>doc.setTextColor(150,155,165);
+  const page=()=>{doc.addPage();bg();y=M};
+  const need=h=>{if(y+h>800)page()};
+  bg();
+  const logo=await toDataLogo();if(logo)doc.addImage(logo,'PNG',M,34,150,150*logo_h/logo_w);
+  y=34+150*logo_h/logo_w+26;
+  green();doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('NEW BOX SKINS · QUESTIONNAIRE REPORT',M,y);y+=24;
+  white();doc.setFontSize(22);doc.text(`${who}'s recommended line-up`,M,y);y+=18;
+  grey();doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(new Date().toLocaleString('en-GB',{dateStyle:'long',timeStyle:'short'}),M,y);y+=24;
+  for(const [i,x] of RES.slice(0,ST.n).entries()){
+    need(96);doc.setFillColor(22,24,27);doc.roundedRect(M,y,W-2*M,86,10,10,'F');
+    if(i===0){doc.setDrawColor(63,207,142);doc.setLineWidth(1.2);doc.roundedRect(M,y,W-2*M,86,10,10,'S')}
+    const im=await toData(img(x.d));if(im)doc.addImage(im,'JPEG',M+8,y+8,70,70);
+    green();doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text(`#${i+1} · ${x.d.fam.toUpperCase()}`,M+92,y+22);
+    white();doc.setFontSize(15);doc.text(x.d.name,M+92,y+40);
+    doc.setFontSize(18);green();doc.text(String(Math.round(x.t*100)),W-M-14,y+40,{align:'right'});
+    grey();doc.setFont('helvetica','normal');doc.setFontSize(9.5);
+    doc.text(doc.splitTextToSize(reasons(x).join(' · '),W-2*M-150),M+92,y+56);
+    y+=96;}
+  y+=8;need(40);white();doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text('Full ranking',M,y);y+=16;
+  doc.setFontSize(9.5);
+  for(const [i,x] of RES.entries()){need(18);
+    doc.setFont('helvetica',i<ST.n?'bold':'normal');(i<ST.n?white:grey)();
+    doc.text(`${i+1}.`,M,y);doc.text(x.d.name+(ST.star[x.d.id]?'  *':''),M+20,y);grey();doc.text(x.d.fam,M+190,y);
+    doc.text(`rating ${ST.rate[x.d.id]}/10`,M+320,y);
+    doc.setFillColor(40,43,47);doc.rect(M+400,y-7,100,6,'F');doc.setFillColor(63,207,142);doc.rect(M+400,y-7,Math.round(x.t*100),6,'F');
+    white();doc.text(String(Math.round(x.t*100)),W-M,y,{align:'right'});y+=16;}
+  grey();doc.setFontSize(8);doc.text('* = marked as a must-have. Score = 50% ratings · 30% taste match · 20% weighted factors.',M,y+2);y+=22;
+  const sec=(t,rows)=>{need(30+rows.length*15);white();doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text(t,M,y);y+=16;doc.setFontSize(9.5);
+    rows.forEach(([a,b])=>{grey();doc.setFont('helvetica','normal');doc.text(a,M,y);white();doc.setFont('helvetica','bold');doc.text(String(b),M+200,y);y+=15});y+=10};
+  sec('Taste',TASTE.map(t=>[t.l,`${ST.taste[t.k]}/10  (${ST.taste[t.k]<4?t.a:ST.taste[t.k]>6?t.b:'balanced'})`]));
+  sec('What matters most',PRIO.map(p=>[p.l,`${ST.prio[p.k]}/10`]));
+  const mv=ST.mix;sec('Range & launch',[['Textures vs solid colours',`${mv}/10  (${mv<=3?'mostly textures':mv<=6?'half and half':'mostly solid colours'})`],['Skins at launch',ST.n]]);
+  sec('Collection fit',TIERS.map(t=>{const d=D.find(d=>d.id===ST.tier[t.k]);return[t.l,d?d.name:'—']}));
+  const notes=$('#notes').value.trim();if(notes){need(60);white();doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text('Notes',M,y);y+=16;grey();doc.setFont('helvetica','normal');doc.setFontSize(10);const L=doc.splitTextToSize(notes,W-2*M);need(L.length*13);doc.text(L,M,y);y+=L.length*13}
+  return {blob:doc.output('blob'),name:`MistyBox-skins-${who.replace(/\W+/g,'')}-report.pdf`};
+}
+let logo_w=1,logo_h=1;
+const toDataLogo=()=>new Promise(res=>{const i=new Image();i.onload=()=>{logo_w=i.naturalWidth;logo_h=i.naturalHeight;const c=document.createElement('canvas');c.width=logo_w;c.height=logo_h;c.getContext('2d').drawImage(i,0,0);res(c.toDataURL('image/png'))};i.onerror=()=>res(null);i.src='../assets/logo-white.png'});
+const status=(t,err)=>{const b=$('#sent');b.style.display='block';b.classList.toggle('err',!!err);b.textContent=t};
+function dl(f){const a=document.createElement('a');a.href=URL.createObjectURL(f.blob);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+async function shareWA(){
+  status('Preparing your PDF…');let f;
+  try{f=await buildPDF()}catch(e){return status('Couldn\'t build the PDF — try "Email instead".',1)}
+  const who=$('#who').value.trim()||'Martin';
+  const file=new File([f.blob],f.name,{type:'application/pdf'});
+  const msg=`Hi Sharon, here's my MistyBox skins report — ${who}`;
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:'MistyBox skins report',text:msg});status('✓ Shared. Thank you!');return}
+    catch(e){if(e&&e.name==='AbortError')return status('Share cancelled — tap again when ready.')}
+  }
+  dl(f);status('Your PDF downloaded. WhatsApp is opening — pick Sharon Tal and attach the PDF from your downloads.');
+  setTimeout(()=>{location.href=`https://wa.me/?text=${encodeURIComponent(msg+' (PDF attached)')}`},900);
+}
+
+async function send(){
+  const box=$('#sent');box.style.display='block';box.classList.remove('err');
+  const who=$('#who').value.trim()||'Martin',body=textReport();
+  if(FORM_ENDPOINT){
+    box.textContent='Sending your report to Sharon…';
+    try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:`MistyBox skins — ${who}'s line-up`,name:who,_template:'box',report:body})});
+      if(!r.ok)throw 0;box.textContent='✓ Sent. Thank you — Sharon has your report.';$('#next').textContent='Sent ✓';$('#next').disabled=true;return}
+    catch(e){box.classList.add('err');box.textContent='Couldn\'t send automatically — opening an email instead.'}
+  }
+  location.href=`mailto:${MAIL_TO}?subject=${encodeURIComponent(`MistyBox skins — ${who}'s line-up`)}&body=${encodeURIComponent(body)}`;
+  if(!FORM_ENDPOINT)box.textContent='Your email app opened with the report — just press send. Thank you!';
+}
+
+// nav
+let cur=0;const N=6;
+function go(i){cur=i;document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.s===i));
+  document.querySelectorAll('#prog i').forEach((p,k)=>p.classList.toggle('on',k<i||(i===6)));
+  $('#back').style.visibility=i>0&&i<6?'visible':'hidden';
+  $('#next').disabled=false;
+  $('#next').textContent=i===0?"Let's start":i===5?'Build my report':i===6?'Share PDF with Sharon':'Next';
+  if(i===6)report();
+  window.scrollTo({top:0,behavior:'smooth'});}
+$('#next').addEventListener('click',()=>{if(cur===6)return shareWA();go(cur+1)});
+$('#waBtn').addEventListener('click',shareWA);$('#pdfBtn').addEventListener('click',async()=>{try{dl(await buildPDF());status('✓ PDF downloaded.')}catch(e){status('Couldn\'t build the PDF.',1)}});$('#mailBtn').addEventListener('click',send);
+$('#back').addEventListener('click',()=>go(Math.max(0,cur-1)));
+</script>
+</body>
+</html>
